@@ -1,0 +1,60 @@
+
+/* RPS Arena visual upgrade: illustrated avatars, glass panels and richer lobby */
+:root { --neon:#9b8cff; --cyan:#5ee7ff; --panel:rgba(24,27,52,.82); }
+body { background:
+ radial-gradient(ellipse at 78% 4%,rgba(113,83,255,.20),transparent 34%),
+ radial-gradient(ellipse at 12% 70%,rgba(45,191,222,.10),transparent 30%),
+ #090b18; }
+.app-shell { background:transparent; }
+.sidebar,.topbar,.game-card,.stat-card,.play-card,.side-panel,.character-gallery,
+.reaction-panel,.leaderboard,.people-list,.challenge-banner,.prompt-card {
+ backdrop-filter: blur(16px);
+}
+.brand-mark { box-shadow:0 0 24px rgba(155,140,255,.5); }
+.hero { position:relative; overflow:hidden; border:1px solid rgba(167,151,255,.25);
+ background:linear-gradient(120deg,rgba(37,36,78,.96),rgba(18,28,57,.92) 58%,rgba(22,71,91,.8));
+ box-shadow:0 24px 70px rgba(0,0,0,.22); }
+.hero:after { content:""; position:absolute; inset:auto -10% -65% 35%; height:260px;
+ background:radial-gradient(ellipse,rgba(86,217,255,.19),transparent 68%); pointer-events:none; }
+.hero-art { transform:scale(1.04); }
+.hero-emoji { filter:drop-shadow(0 0 28px rgba(155,140,255,.55)); animation:arenaFloat 4s ease-in-out infinite; }
+@keyframes arenaFloat { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-12px) rotate(5deg)} }
+.game-card,.stat-card,.character-gallery,.reaction-panel,.play-card,.side-panel,.leaderboard,.people-list {
+ border:1px solid rgba(165,166,220,.13); box-shadow:0 14px 38px rgba(0,0,0,.16);
+}
+.character-grid { grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); }
+.character-card { min-height:170px; position:relative; overflow:hidden; }
+.character-card:before { content:""; position:absolute; width:125px;height:125px;border-radius:50%;
+ background:radial-gradient(circle,rgba(145,130,255,.22),transparent 70%); top:5px; }
+.character-card .char-art { position:relative; width:94px;height:112px; display:grid; place-items:center;
+ font-size:0; margin:0 auto 7px; }
+.avatar-illustration { width:100%;height:100%;display:block; overflow:visible; filter:drop-shadow(0 9px 9px rgba(0,0,0,.25)); }
+.player-card .avatar,.person-row .avatar,.leader-row .avatar,.profile-mini .avatar,.top-actions .avatar {
+ display:grid; place-items:center; overflow:hidden; background:linear-gradient(145deg,#29254d,#172d4b);
+}
+.player-card .avatar { width:54px;height:62px;border-radius:15px; }
+.person-row .avatar,.leader-row .avatar,.profile-mini .avatar { width:48px;height:54px;border-radius:14px; }
+.top-actions .avatar { width:42px;height:46px;border-radius:13px; cursor:pointer; }
+.profile-mini .avatar { flex:0 0 48px; }
+.customizer { display:grid;grid-template-columns:minmax(150px,.8fr) 1.2fr;gap:22px;align-items:center;margin:16px 0 8px; }
+.customizer-preview { min-height:230px;display:grid;place-items:center;border-radius:20px;
+ background:radial-gradient(circle at 50% 42%,rgba(114,101,255,.28),transparent 62%),rgba(11,14,31,.8);
+ border:1px solid rgba(155,140,255,.2); }
+.customizer-preview .avatar-illustration { width:150px;height:190px; }
+.customizer-controls { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+.customizer-controls label { display:grid;gap:6px;color:#bfc4e2;font-size:12px;font-weight:700; }
+.customizer-controls select,.customizer-controls input { width:100%;border:1px solid rgba(170,174,220,.2);
+ background:#171a32;color:#f4f4ff;border-radius:10px;padding:10px;min-width:0; }
+.customizer-controls input[type=color] { height:40px;padding:4px; }
+.customizer-actions { grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px; }
+.online-pulse { display:inline-block;width:7px;height:7px;border-radius:50%;background:#48e7a2;box-shadow:0 0 10px #48e7a2;margin-right:6px; }
+.player-card { transition:transform .2s,border-color .2s; }
+.player-card:hover,.game-card:hover { transform:translateY(-4px);border-color:rgba(155,140,255,.45); }
+.character-card.selected { border-color:#a89bff;box-shadow:0 0 0 1px rgba(168,155,255,.4),0 12px 30px rgba(99,79,225,.18); }
+.realistic-note { color:#9da4c8;font-size:11px;line-height:1.5;margin-top:10px; }
+@media(max-width:700px) {
+ .customizer { grid-template-columns:1fr; }
+ .customizer-preview { min-height:190px; }
+ .customizer-controls { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:420px) { .customizer-controls { grid-template-columns:1fr; } }

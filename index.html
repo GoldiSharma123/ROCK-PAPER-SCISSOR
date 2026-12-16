@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPS Battle Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="upgrade.css">
+<link rel="stylesheet" href="winner-dare.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">✦</span><span>RPS <b>ARENA</b></span></div>
+    <div class="profile-mini">
+      <div class="avatar avatar-purple" id="sideAvatar">🧑🏻‍🚀</div>
+      <div><strong id="sideName">PlayerOne</strong><small><span class="online-dot"></span> Online now</small></div>
+      <button class="icon-btn" title="Edit profile" id="editProfile">✎</button>
+    </div>
+    <nav>
+      <button class="nav-item active" data-tab="lobby"><span>⌂</span> Lobby</button>
+      <button class="nav-item" data-tab="play"><span>✊</span> Play RPS</button>
+      <button class="nav-item" data-tab="challenges"><span>🎲</span> Challenges</button>
+      <button class="nav-item" data-tab="friends"><span>♡</span> Friends</button>
+      <button class="nav-item" data-tab="leaderboard"><span>♛</span> Leaderboard</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="safety-note"><strong>🤝 Play kindly</strong><p>Keep chats friendly. Never share private information.</p></div>
+      <button class="nav-item" id="helpBtn"><span>ⓘ</span> Safety & help</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">SOCIAL GAMING WORLD</div><h1 id="pageTitle">Welcome to the Arena</h1></div>
+      <div class="top-actions"><div class="coin-pill">🪙 <b id="coins">120</b></div><button class="secondary small" id="customizeBtn">✦ Customize avatar</button><button class="primary small" id="inviteBtn">＋ Invite friends</button><div class="avatar avatar-small" id="topAvatar">🧑🏻‍🚀</div></div>
+    </header>
+
+    <section class="tab-panel" id="lobbyPanel">
+      <div class="hero">
+        <div class="hero-copy"><span class="tag">⚡ YOUR NEXT MATCH STARTS HERE</span><h2>Find your crew.<br><em>Own the arena.</em></h2><p>Meet players, challenge friends and collect wins. Pick a game and jump in.</p><div class="hero-actions"><button class="primary" data-goto="play">Play Rock Paper Scissors <span>→</span></button><button class="secondary" data-goto="challenges">Explore challenges</button></div></div>
+        <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-emoji">✊</div><div class="float-card fc-one">📄 PAPER</div><div class="float-card fc-two">✂️ SCISSORS</div><div class="float-card fc-three">🔥 3 WIN STREAK</div></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>👥</span><div><strong id="onlineCount">128</strong><small>Players online <i class="live-dot"></i></small></div></div>
+        <div class="stat-card"><span>🏆</span><div><strong id="wins">8</strong><small>Your wins</small></div></div>
+        <div class="stat-card"><span>⭐</span><div><strong id="level">Level 4</strong><small>Keep earning XP</small></div></div>
+        <div class="stat-card"><span>🎮</span><div><strong>3</strong><small>Game modes</small></div></div>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">JUMP RIGHT IN</div><h3>Choose your game</h3></div><span class="muted">More games coming soon</span></div>
+      <div class="game-grid">
+        <article class="game-card featured-game"><div class="game-icon">✊</div><div class="game-info"><span class="tag purple-tag">MOST PLAYED</span><h4>Rock Paper Scissors</h4><p>Quick rounds. Big bragging rights.</p><button class="text-btn" data-goto="play">Play now →</button></div><div class="game-decoration">✂️</div></article>
+        <article class="game-card"><div class="game-icon orange">🎲</div><div class="game-info"><span class="tag orange-tag">JUST FOR FUN</span><h4>Truth or Dare</h4><p>Friendly prompts. You can always skip.</p><button class="text-btn" data-goto="challenges">Explore →</button></div></article>
+        <article class="game-card"><div class="game-icon blue">🧠</div><div class="game-info"><span class="tag blue-tag">COMING SOON</span><h4>Emoji Guess</h4><p>Decode the emoji clues.</p><button class="text-btn" id="comingBtn">Notify me →</button></div></article>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">MAKE YOUR PLAYER</div><h3>Choose your character</h3></div><span class="muted">Boy & girl avatars</span></div>
+      <div class="character-gallery">
+        <div class="character-tabs"><button class="character-filter active" data-filter="all">All</button><button class="character-filter" data-filter="boy">Boys</button><button class="character-filter" data-filter="girl">Girls</button></div>
+        <div class="character-grid" id="characterGrid"></div>
+        <p class="character-note">Choose any character to use it as your arena avatar. More outfits and styles can be unlocked later.</p>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">LIVE REACTIONS</div><h3>Send a reaction</h3></div><span class="muted">Animated emoji effects</span></div>
+      <div class="reaction-panel">
+        <div class="reaction-stage" id="reactionStage"><div class="reaction-hint">Choose a reaction to light up the arena ✨</div></div>
+        <div class="reaction-buttons">
+          <button class="reaction-btn" data-reaction="😘" data-label="Virtual kiss"><span>😘</span><small>Kiss</small></button>
+          <button class="reaction-btn" data-reaction="👊" data-label="Playful punch"><span>👊</span><small>Punch</small></button>
+          <button class="reaction-btn" data-reaction="🤗" data-label="Virtual hug"><span>🤗</span><small>Hug</small></button>
+          <button class="reaction-btn" data-reaction="😂" data-label="Laugh"><span>😂</span><small>LOL</small></button>
+          <button class="reaction-btn" data-reaction="❤️" data-label="Heart"><span>❤️</span><small>Heart</small></button>
+          <button class="reaction-btn" data-reaction="👏" data-label="Clap"><span>👏</span><small>Clap</small></button>
+        </div>
+        <p class="reaction-note">These are playful on-screen animations only. Send them to friends in a connected multiplayer version.</p>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">HAPPENING NOW</div><h3>Players in the lobby</h3></div><button class="text-btn" data-goto="friends">See all →</button></div>
+      <div class="players-row" id="playerCards"></div>
+    </section>
+
+    <section class="tab-panel hidden" id="playPanel">
+      <div class="play-layout">
+        <div class="play-card">
+          <div class="eyebrow">QUICK MATCH · BEST OF 3</div><h2>Make your move</h2><p class="muted">Choose rock, paper or scissors. The computer opponent is ready.</p>
+          <div class="battle-zone">
+            <div class="fighter"><div class="fighter-avatar">🧑🏽‍🎤</div><b>You</b><span class="score" id="yourScore">0</span><div class="move" id="yourMove">?</div></div>
+            <div class="vs">VS</div>
+            <div class="fighter"><div class="fighter-avatar">🤖</div><b>Arena Bot</b><span class="score" id="botScore">0</span><div class="move" id="botMove">?</div></div>
+          </div>
+          <div class="result-box" id="resultBox">Choose your move to start the round!</div>
+          <div class="choices"><button class="choice" data-move="rock"><span>✊</span><b>Rock</b></button><button class="choice" data-move="paper"><span>📄</span><b>Paper</b></button><button class="choice" data-move="scissors"><span>✂️</span><b>Scissors</b></button></div>
+          <div class="play-footer"><span id="roundLabel">Round 1 of 3</span><button class="secondary small" id="resetGame">↻ New match</button></div>
+        </div>
+        <aside class="side-panel"><h3>How to play</h3><p>✊ Rock beats scissors</p><p>📄 Paper beats rock</p><p>✂️ Scissors beats paper</p><div class="tip"><b>💡 Arena tip</b><p>First to 2 round wins takes the match. Ties don't count.</p></div><div class="mini-safety"><b>Keep it fun</b><p>Good sportsmanship makes every match better.</p></div></aside>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="challengesPanel">
+      <div class="challenge-banner"><div><span class="tag orange-tag">OPTIONAL · SKIP ANY TIME</span><h2>Let the fun begin.</h2><p>Pick a light-hearted prompt. No pressure, no embarrassing or risky tasks.</p></div><div class="banner-emoji">🎲</div></div>
+      <div class="section-head"><div><div class="eyebrow">PICK A CATEGORY</div><h3>Friendly challenges</h3></div></div>
+      <div class="challenge-grid">
+        <button class="challenge-tile" data-category="silly"><span>😂</span><b>Silly</b><small>Make someone laugh</small></button>
+        <button class="challenge-tile" data-category="creative"><span>🎨</span><b>Creative</b><small>Show your imagination</small></button>
+        <button class="challenge-tile" data-category="chat"><span>💬</span><b>Get to know you</b><small>Easy conversation starters</small></button>
+      </div>
+      <div class="prompt-card hidden" id="promptCard"><div class="eyebrow">YOUR RANDOM PROMPT</div><div class="prompt-emoji" id="promptEmoji">✨</div><h3 id="promptText"></h3><p class="muted">Totally optional — tap skip whenever you like.</p><div class="prompt-actions"><button class="primary" id="anotherPrompt">Another one ↻</button><button class="secondary" id="skipPrompt">Skip</button></div></div>
+    </section>
+
+    <section class="tab-panel hidden" id="friendsPanel">
+      <div class="section-head"><div><div class="eyebrow">YOUR COMMUNITY</div><h3>Players around the arena</h3></div><span class="muted">Sample players for this preview</span></div>
+      <div class="people-list" id="peopleList"></div>
+    </section>
+
+    <section class="tab-panel hidden" id="leaderboardPanel">
+      <div class="section-head"><div><div class="eyebrow">THE HALL OF FAME</div><h3>Top players this week</h3></div><span class="tag purple-tag">WEEKLY</span></div>
+      <div class="leaderboard" id="leaderboard"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modal">
+  <div class="modal"><button class="close-btn" id="closeModal">×</button><div class="eyebrow" id="modalEyebrow">YOUR PROFILE</div><h2 id="modalTitle">Make it yours</h2><div id="modalBody"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="upgrade.js"></script>
+<script src="winner-dare.js"></script>
+</body>
+</html>
